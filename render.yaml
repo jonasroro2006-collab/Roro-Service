@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: roro-service
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Un seul processus : la base SQLite et l’initialisation sont ainsi sans conflit ; les threads gèrent la concurrence.
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 60 --access-logfile -
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: APP_NAME
+        value: Roro Service
+      - key: PROVIDER_NAME
+        value: Roro Service
+      - key: PROVIDER_PHONE
+        value: +2250596534576
+      - key: WHATSAPP_NUMBER
+        value: 2250596534576
+      - key: PROVIDER_EMAIL
+        value: disagnec@gmail.com
+      - key: CITY
+        value: Abidjan et Yamoussoukro, Côte d’Ivoire
+      - key: WAVE_CHECKOUT_URL
+        value: https://pay.wave.com/m/M_ci_XDuIn_ZLKME0/c/ci/
+      - key: WAVE_MERCHANT_PHONE
+        value: +225 05 45 05 87 26
+      - key: WAVE_MERCHANT_NAME
+        value: JONAS RORO
+      - key: MTN_MERCHANT_PHONE
+        value: +225 05 45 05 87 26
+      - key: MTN_MOMO_MERCHANT_URL
+        value: https://appbiz.momo.africa/momo/request-momo/2250545058726
+      - key: MAIL_SERVER
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        value: disagnec@gmail.com
+      - key: MAIL_FROM
+        value: Roro Service <disagnec@gmail.com>
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: "Roro Service <onboarding@resend.dev>"
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.2-astra

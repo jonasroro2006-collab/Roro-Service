@@ -1,0 +1,31 @@
+# Secrets et configuration locale : ne jamais publier
+.env
+.env.*
+!.env.example
+
+# Données locales : base SQLite et fichiers envoyés par les clients (données personnelles)
+instance/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+android/*.jks
+android/*.keystore
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
